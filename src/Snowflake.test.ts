@@ -65,7 +65,7 @@ const testSnowflakeCase = ({
       sequenceNumberBitAmount
     );
     expect(deconstruct.machineIdBits).toStrictEqual(machineIdBits);
-    expect(deconstruct.machineIdBits!.length).toStrictEqual(machineIdBitAmount);
+    expect(deconstruct.machineIdBits?.length).toStrictEqual(machineIdBitAmount);
     expect(deconstruct.timestampBits).toBe(timestampBits);
     expect(deconstruct.date).toStrictEqual(timestampDate);
     expect(deconstruct.increment).toStrictEqual(0);
