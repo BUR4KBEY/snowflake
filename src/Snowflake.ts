@@ -31,13 +31,11 @@ export function generateSnowflake({
       'You must provide at least one bit for the sequence number to ensure unique Snowflake generation.'
     );
 
-  const MAX_POSSIBLE_INCREMENT = BigInt(2 ** sequenceNumberBitAmount - 1);
-  const MAX_MACHINE_ID = BigInt(2 ** machineIdBitAmount - 1);
+  // BigInt shifts stay exact past 2^53, where `2 ** n - 1` rounds up to `2 ** n`.
+  const MAX_POSSIBLE_INCREMENT = (1n << BigInt(sequenceNumberBitAmount)) - 1n;
+  const MAX_MACHINE_ID = (1n << BigInt(machineIdBitAmount)) - 1n;
 
-  const MACHINE_ID_SHIFT_AMOUNT: bigint =
-    machineIdBitAmount === sequenceNumberBitAmount
-      ? BigInt(machineIdBitAmount)
-      : BigInt(sequenceNumberBitAmount);
+  const MACHINE_ID_SHIFT_AMOUNT = BigInt(sequenceNumberBitAmount);
 
   let INCREMENT = 0n;
   let MACHINE_ID: bigint | null = null;
@@ -123,25 +121,29 @@ export function generateSnowflake({
 
     static deconstruct(snowflakeStr: string): SnowflakeDeconstructResult {
       const snowflake = BigInt(snowflakeStr);
-      const snowflakeBits = snowflake.toString(2);
+      if (snowflake < 0n) throw new Error('Snowflake cannot be negative.');
 
+      // Mask each field instead of slicing the bit string: a timestamp part of 0
+      // has no leading bits in `snowflake.toString(2)`.
       const timestamp =
         snowflake >> BigInt(machineIdBitAmount + sequenceNumberBitAmount);
-      const timestampBits = timestamp.toString(2);
-
-      const restBits = snowflakeBits.slice(timestampBits.length);
-      const machineIdBits = restBits.slice(0, machineIdBitAmount) || null;
-      const incrementBits = restBits.slice(machineIdBitAmount);
+      const machineId = (snowflake >> MACHINE_ID_SHIFT_AMOUNT) & MAX_MACHINE_ID;
+      const increment = snowflake & MAX_POSSIBLE_INCREMENT;
+      const hasMachineId = machineIdBitAmount !== 0;
 
       return {
         timestamp: Number(timestamp),
         date: new Date(epoch + Number(timestamp)),
-        machineId: machineIdBits === null ? null : parseInt(machineIdBits, 2),
-        increment: parseInt(incrementBits, 2),
-        timestampBits,
-        machineIdBits,
-        incrementBits,
-        allBits: snowflakeBits
+        machineId: hasMachineId ? Number(machineId) : null,
+        increment: Number(increment),
+        timestampBits: timestamp.toString(2),
+        machineIdBits: hasMachineId
+          ? machineId.toString(2).padStart(machineIdBitAmount, '0')
+          : null,
+        incrementBits: increment
+          .toString(2)
+          .padStart(sequenceNumberBitAmount, '0'),
+        allBits: snowflake.toString(2)
       };
     }
   };
