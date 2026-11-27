@@ -21,7 +21,6 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
-      # Node 26 ships npm 11.20, which supports trusted publishing (needs >= 11.5.1).
       - name: Install Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -44,10 +43,11 @@ jobs:
       - name: Run tests
         run: pnpm test
 
-      # npm uses trusted publishing (OIDC) when it is configured for this
-      # workflow on npmjs.com and falls back to NPM_TOKEN otherwise.
+      # pnpm publishes with trusted publishing (OIDC) when it is configured for
+      # this workflow on npmjs.com and falls back to NPM_TOKEN otherwise.
       # Delete the NPM_TOKEN secret once trusted publishing works.
+      # A release checks out a detached tag, which pnpm's branch check rejects.
       - name: Publish
-        run: npm publish --provenance --access public
+        run: pnpm publish --provenance --access public --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
