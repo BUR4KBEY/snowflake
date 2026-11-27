@@ -22,7 +22,7 @@ Once these parameters are set, you can create a `Snowflake` class using the `gen
 
 Remember to set a unique machine ID for each `Snowflake` class before generating any Snowflakes.
 
-You can also deconstruct a Snowflake using the `Snowflake.deconstruct()` method to inspect its components based on your Snowflake configuration.
+You can also deconstruct a Snowflake using the `Snowflake.deconstruct()` method to inspect its components based on your Snowflake configuration. It throws an error for negative values, which no configuration can produce.
 
 ## 🚀 Installation
 
@@ -31,6 +31,8 @@ Install the package using your preferred package manager. Here's an example usin
 ```bash
 pnpm add @burakbey/snowflake
 ```
+
+The package supports Node.js 22 and newer (the maintained LTS lines). It ships CommonJS with TypeScript types; `import { generateSnowflake } from '@burakbey/snowflake'` works from ES modules and bundlers as well.
 
 ## 📝 Example Usage
 
