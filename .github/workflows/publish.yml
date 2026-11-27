@@ -43,11 +43,10 @@ jobs:
       - name: Run tests
         run: pnpm test
 
-      # pnpm publishes with trusted publishing (OIDC) when it is configured for
-      # this workflow on npmjs.com and falls back to NPM_TOKEN otherwise.
+      # npm (>= 11.5.1) authenticates via OIDC when a trusted publisher is
+      # configured on npmjs.com and falls back to NPM_TOKEN otherwise.
       # Delete the NPM_TOKEN secret once trusted publishing works.
-      # A release checks out a detached tag, which pnpm's branch check rejects.
       - name: Publish
-        run: pnpm publish --provenance --access public --no-git-checks
+        run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

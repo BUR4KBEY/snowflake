@@ -16,4 +16,4 @@
 
 - `package.json` declares `"type": "commonjs"` and `"sideEffects": false`.
 - Development toolchain: pnpm 12 (the only package manager), TypeScript 7, Biome (replaces ESLint and Prettier), Vitest (replaces Jest), commitlint 21; CI tests on Node.js 22, 24 and 26.
-- The publish workflow runs `pnpm publish` with npm trusted publishing (OIDC) and keeps the `NPM_TOKEN` fallback.
+- The publish workflow runs `npm publish` with npm trusted publishing (OIDC) and keeps the `NPM_TOKEN` fallback.
