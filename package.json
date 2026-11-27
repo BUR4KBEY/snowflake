@@ -11,29 +11,22 @@
   "scripts": {
     "build": "rimraf dist && tsc -p .",
     "test": "jest --coverage",
-    "lint": "eslint .",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
     "prepare": "husky"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
-    "@eslint/eslintrc": "^3.3.7",
-    "@eslint/js": "^10.0.1",
     "@types/jest": "^30.0.0",
-    "eslint": "^10.15.0",
-    "eslint-config-airbnb-base": "^15.0.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-prettier": "^5.5.7",
     "husky": "^9.1.7",
     "jest": "^30.5.2",
     "jest-extended": "^7.0.0",
-    "prettier": "^3.10.1",
-    "pretty-quick": "^4.2.2",
     "rimraf": "^6.1.4",
     "ts-jest": "^29.4.15",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript": "~6.0.3"
   },
   "files": [
     "dist"

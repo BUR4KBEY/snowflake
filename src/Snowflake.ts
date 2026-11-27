@@ -40,6 +40,7 @@ export function generateSnowflake({
   let INCREMENT = 0n;
   let MACHINE_ID: bigint | null = null;
 
+  // biome-ignore lint/complexity/noStaticOnlyClass: the static-only class is the public API
   return class Snowflake {
     static get epoch() {
       return epoch;
