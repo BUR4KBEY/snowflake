@@ -247,6 +247,46 @@ describe('Snowflake', () => {
     expect(() => Snowflake.setMachineId(2 ** machineIdBitAmount)).toThrow();
   });
 
+  it('should reject a machine id one past the maximum for bit amounts above 53', () => {
+    const Snowflake = generateSnowflake({
+      epoch: EXAMPLE_EPOCH,
+      machineIdBitAmount: 54,
+      sequenceNumberBitAmount: 12
+    });
+
+    expect(() => Snowflake.setMachineId(2 ** 54)).toThrow();
+  });
+
+  it('should deconstruct a snowflake generated exactly at the epoch', () => {
+    const Snowflake = generateSnowflake({
+      epoch: EXAMPLE_EPOCH,
+      machineIdBitAmount: 10,
+      sequenceNumberBitAmount: 12
+    });
+    Snowflake.setMachineId(5);
+
+    const deconstruct = Snowflake.deconstruct(
+      Snowflake.generate(EXAMPLE_EPOCH)
+    );
+
+    expect(deconstruct.timestamp).toStrictEqual(0);
+    expect(deconstruct.date).toStrictEqual(new Date(EXAMPLE_EPOCH));
+    expect(deconstruct.machineId).toStrictEqual(5);
+    expect(deconstruct.machineIdBits).toStrictEqual('0000000101');
+    expect(deconstruct.increment).toStrictEqual(0);
+    expect(deconstruct.incrementBits).toStrictEqual('000000000000');
+  });
+
+  it('should throw an error when deconstructing a negative snowflake', () => {
+    const Snowflake = generateSnowflake({
+      epoch: EXAMPLE_EPOCH,
+      machineIdBitAmount: 10,
+      sequenceNumberBitAmount: 12
+    });
+
+    expect(() => Snowflake.deconstruct('-5')).toThrow();
+  });
+
   it('should return the timestamp', () => {
     const Snowflake = generateSnowflake({
       epoch: EXAMPLE_EPOCH,
