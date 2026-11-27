@@ -1,5 +1,4 @@
-import 'jest-extended';
-
+import { describe, expect, it } from 'vitest';
 import { generateSnowflake } from './Snowflake';
 
 const EXAMPLE_EPOCH = new Date('2020-01-01T00:00:00.000Z').getTime();
@@ -41,15 +40,16 @@ const testSnowflakeCase = ({
 
     const deconstruct = Snowflake.deconstruct(snowflake);
 
-    expect(deconstruct).toBeObject();
-    expect(deconstruct.allBits).toBeString();
-    expect(deconstruct.incrementBits).toBeString();
-    expect(deconstruct.machineIdBits).toBeString();
-    expect(deconstruct.timestampBits).toBeString();
-    expect(deconstruct.timestamp).toBeNumber();
-    expect(deconstruct.machineId).toBeNumber();
-    expect(deconstruct.increment).toBeNumber();
-    expect(deconstruct.date).toBeValidDate();
+    expect(deconstruct).toBeTypeOf('object');
+    expect(deconstruct.allBits).toBeTypeOf('string');
+    expect(deconstruct.incrementBits).toBeTypeOf('string');
+    expect(deconstruct.machineIdBits).toBeTypeOf('string');
+    expect(deconstruct.timestampBits).toBeTypeOf('string');
+    expect(deconstruct.timestamp).toBeTypeOf('number');
+    expect(deconstruct.machineId).toBeTypeOf('number');
+    expect(deconstruct.increment).toBeTypeOf('number');
+    expect(deconstruct.date).toBeInstanceOf(Date);
+    expect(deconstruct.date.getTime()).not.toBeNaN();
     expect(
       deconstruct.timestampBits +
         deconstruct.machineIdBits +
@@ -83,13 +83,13 @@ describe('Snowflake', () => {
     Snowflake.setMachineId(0);
 
     expect(Snowflake).toBeDefined();
-    expect(Snowflake.setMachineId).toBeFunction();
-    expect(Snowflake.generate).toBeFunction();
-    expect(Snowflake.deconstruct).toBeFunction();
-    expect(Snowflake.epoch).toBeNumber();
-    expect(Snowflake.machineIdBitAmount).toBeNumber();
-    expect(Snowflake.sequenceNumberBitAmount).toBeNumber();
-    expect(Snowflake.machineId).toBeNumber();
+    expect(Snowflake.setMachineId).toBeTypeOf('function');
+    expect(Snowflake.generate).toBeTypeOf('function');
+    expect(Snowflake.deconstruct).toBeTypeOf('function');
+    expect(Snowflake.epoch).toBeTypeOf('number');
+    expect(Snowflake.machineIdBitAmount).toBeTypeOf('number');
+    expect(Snowflake.sequenceNumberBitAmount).toBeTypeOf('number');
+    expect(Snowflake.machineId).toBeTypeOf('number');
   });
 
   it('should throw an error when machineIdBitAmount or sequenceNumberBitAmount is negative', () => {
@@ -299,8 +299,8 @@ describe('Snowflake', () => {
     const t1 = Snowflake.getTimestamp(now);
     const t2 = Snowflake.getTimestamp(now.getTime());
 
-    expect(t1).toBeNumber();
-    expect(t2).toBeNumber();
+    expect(t1).toBeTypeOf('number');
+    expect(t2).toBeTypeOf('number');
     expect(t1).toStrictEqual(t2);
     expect(t1).toStrictEqual(now.getTime());
   });

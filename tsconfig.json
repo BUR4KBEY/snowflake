@@ -12,13 +12,10 @@
     "strictPropertyInitialization": false,
     "noImplicitThis": true,
     "alwaysStrict": true,
-    "types": ["jest"],
+    "noEmit": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    "rootDir": "./src",
-    "outDir": "./dist",
-    "declaration": true
+    "forceConsistentCasingInFileNames": true
   },
-  "exclude": ["src/**/*.test.ts", "dist"]
+  "include": ["src", "vitest.config.mts"]
 }
