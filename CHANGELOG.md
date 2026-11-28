@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.0
+
+### Changed
+
+- Releases publish through npm trusted publishing only; the `NPM_TOKEN` fallback is gone.
+- The README no longer has a Support section.
+
 ## 2.0.0
 
 ### Breaking changes
