@@ -43,10 +43,6 @@ jobs:
       - name: Run tests
         run: pnpm test
 
-      # npm (>= 11.5.1) authenticates via OIDC when a trusted publisher is
-      # configured on npmjs.com and falls back to NPM_TOKEN otherwise.
-      # Delete the NPM_TOKEN secret once trusted publishing works.
+      # Authenticates through npm trusted publishing; no NPM_TOKEN secret.
       - name: Publish
         run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
